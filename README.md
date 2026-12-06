@@ -1,7 +1,12 @@
 # Otoscope Viewer
 
-An independent Android companion app for compatible Wi-Fi otoscope cameras.
-Connect to the camera's Wi-Fi to view live video and save photos locally.
+An alternative to the vendor-provided APK for compatible Wi-Fi otoscope cameras,
+with source code you can inspect and build yourself. View live video and save
+photos locally.
+
+**Why location permission?** Android requires location access and the phone's
+Location switch to scan nearby Wi-Fi networks. The app uses this to find your
+camera; it does not request GPS coordinates or upload scan results.
 
 ## Download and install
 
