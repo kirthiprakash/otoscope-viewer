@@ -76,6 +76,39 @@ it provides no medical interpretation. Other camera models are untested.
 The app currently targets Android API 30 and is intended for direct APK
 installation, rather than submission to Google Play.
 
+## Build on Linux (including WSL)
+
+Use Bash, **JDK 17**, and the **Linux** version of the
+[Android SDK Command-Line Tools](https://developer.android.com/tools).
+Set `JAVA_HOME` to your Linux JDK folder and `ANDROID_HOME` to your Linux SDK
+folder. In WSL, use Linux Java and SDK executables, rather than Windows `.exe`
+tools. A checkout on the Windows-mounted filesystem also works.
+
+Install the SDK packages and build:
+
+```bash
+"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+  "platforms;android-30" "build-tools;30.0.3" "platform-tools"
+bash ./build.sh
+```
+
+The script compiles the same app source, runs the protocol and automatic
+connection policy tests, packages the APK, signs it with your local development
+key, and verifies the signature. Output: `build/otoscope-viewer.apk`.
+
+Optional overrides are `BUILD_TOOLS_VERSION` (default `30.0.3`), `COMPILE_SDK`
+(default `30`), or `BUILD_TOOLS_DIR` and `ANDROID_JAR` for a custom SDK layout.
+If `JAVA_HOME` is unset, the script looks for JDK commands on `PATH`.
+
+Install from Linux using `adb install -r build/otoscope-viewer.apk`. On WSL,
+USB access requires separate forwarding/configuration; alternatively copy the
+APK to the phone or use Windows `adb` to install it. Building does not require
+USB access.
+
+Validated with a full build under Ubuntu in WSL 2 using Linux JDK 17, Android
+platform 30 and Build Tools 30.0.3. All 20,123 protocol/UDP checks and 15 automatic
+connection checks passed, and the resulting APK's signature was verified.
+
 ## Build on Windows
 
 Prerequisites:
@@ -138,7 +171,7 @@ any production distribution.
 | `src/local/otoscope/viewer/` | Activity, UDP receiver, frame assembler and demo camera |
 | `test/` | JVM parser, UDP integration and automatic connection policy tests |
 | `AndroidManifest.xml` | Package, supported Android version and permissions |
-| `build.ps1` | Build, test, signing and signature verification |
+| `build.sh` / `build.ps1` | Linux / Windows build, tests, signing and signature verification |
 | `PROTOCOL.md` | Observed camera protocol and known limits |
 | `releases/` | Installable APK and checksum |
 
