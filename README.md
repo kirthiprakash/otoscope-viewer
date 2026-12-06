@@ -10,10 +10,16 @@ camera; it does not request GPS coordinates or upload scan results.
 
 ## Download and install
 
-The tested version is [Otoscope Viewer 0.2](releases/otoscope-viewer-v0.2.apk).
+Open the [GitHub Releases page](../../releases) and download the APK under
+**Assets**, or use the direct [Otoscope Viewer 0.2 APK download](../../releases/download/v0.2/otoscope-viewer-v0.2.apk).
 Download the APK to an Android phone and open it, allowing installation from
 your chosen browser or file manager if Android asks. Android **10 or newer**
-is required. [SHA-256 checksum](releases/SHA256SUMS.txt).
+is required. [SHA-256 checksum](../../releases/download/v0.2/SHA256SUMS.txt).
+
+Prebuilt APKs are hosted as **GitHub Release assets**, not GitHub Packages.
+The `releases/` directory also retains the tested APK and checksum in the source
+tree. Publishing a version tag uploads those existing files after verifying the
+checksum; it does not rebuild the APK or expose a signing key.
 
 You can also install over USB with Android Platform Tools:
 
