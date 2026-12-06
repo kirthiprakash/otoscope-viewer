@@ -1,0 +1,8 @@
+/build/
+*.jks
+*.keystore
+local.properties
+.idea/
+.vscode/
+/README.txt
+/verification.txt
